@@ -1,0 +1,71 @@
+17:51:33.206 seq=   0 OK   status=201 16.0ms 
+17:51:33.696 seq=   1 OK   status=201 5.7ms 
+17:51:34.196 seq=   2 OK   status=201 5.9ms 
+17:51:34.696 seq=   3 OK   status=201 5.3ms 
+17:51:35.196 seq=   4 OK   status=201 5.5ms 
+17:51:35.696 seq=   5 OK   status=201 5.5ms 
+17:51:36.196 seq=   6 OK   status=201 5.7ms 
+17:51:36.696 seq=   7 OK   status=201 5.5ms 
+17:51:37.196 seq=   8 OK   status=201 5.5ms 
+17:51:37.697 seq=   9 OK   status=201 5.6ms 
+17:51:38.197 seq=  10 OK   status=201 5.7ms 
+17:51:38.697 seq=  11 OK   status=201 5.4ms 
+17:51:39.198 seq=  12 OK   status=201 6.1ms 
+17:51:39.698 seq=  13 OK   status=201 6.1ms 
+17:51:40.198 seq=  14 OK   status=201 5.9ms 
+17:51:40.698 seq=  15 OK   status=201 5.8ms 
+17:51:44.196 seq=  16 FAIL status=0 3003.5ms ReadTimeout
+17:51:44.196 >>> OUTAGE DETECTED
+17:51:46.198 seq=  17 FAIL status=0 2002.1ms ConnectTimeout
+17:51:48.202 seq=  18 FAIL status=0 2003.3ms ConnectTimeout
+17:51:50.205 seq=  19 FAIL status=0 2003.6ms ConnectTimeout
+17:51:52.209 seq=  20 FAIL status=0 2003.4ms ConnectTimeout
+17:51:54.213 seq=  21 FAIL status=0 2003.3ms ConnectTimeout
+17:51:56.216 seq=  22 FAIL status=0 2002.7ms ConnectTimeout
+17:51:56.228 seq=  23 OK   status=201 11.2ms 
+17:51:56.228 >>> SERVICE RECOVERED after 12.0s
+17:51:56.722 seq=  24 OK   status=201 5.7ms 
+17:51:57.222 seq=  25 OK   status=201 5.7ms 
+17:51:57.723 seq=  26 OK   status=201 5.9ms 
+17:51:58.223 seq=  27 OK   status=201 6.0ms 
+17:51:58.723 seq=  28 OK   status=201 5.9ms 
+17:51:59.223 seq=  29 OK   status=201 5.5ms 
+17:51:59.723 seq=  30 OK   status=201 5.7ms 
+17:52:00.224 seq=  31 OK   status=201 6.1ms 
+17:52:00.724 seq=  32 OK   status=201 6.0ms 
+17:52:01.223 seq=  33 OK   status=201 5.4ms 
+17:52:01.723 seq=  34 OK   status=201 5.2ms 
+17:52:02.224 seq=  35 OK   status=201 5.4ms 
+17:52:02.724 seq=  36 OK   status=201 5.5ms 
+17:52:03.224 seq=  37 OK   status=201 5.4ms 
+17:52:03.724 seq=  38 OK   status=201 5.8ms 
+17:52:04.224 seq=  39 OK   status=201 5.7ms 
+17:52:04.724 seq=  40 OK   status=201 5.2ms 
+17:52:05.225 seq=  41 OK   status=201 5.7ms 
+17:52:05.726 seq=  42 OK   status=201 6.5ms 
+17:52:06.225 seq=  43 OK   status=201 5.8ms 
+17:52:06.728 seq=  44 OK   status=201 7.9ms 
+17:52:07.226 seq=  45 OK   status=201 6.2ms 
+17:52:07.726 seq=  46 OK   status=201 5.8ms 
+17:52:08.225 seq=  47 OK   status=201 5.2ms 
+17:52:08.726 seq=  48 OK   status=201 6.1ms 
+17:52:09.227 seq=  49 OK   status=201 6.2ms 
+17:52:09.727 seq=  50 OK   status=201 6.1ms 
+17:52:10.226 seq=  51 OK   status=201 5.4ms 
+17:52:10.726 seq=  52 OK   status=201 5.7ms 
+17:52:11.226 seq=  53 OK   status=201 5.6ms 
+17:52:11.727 seq=  54 OK   status=201 6.0ms 
+17:52:12.227 seq=  55 OK   status=201 6.0ms 
+17:52:12.727 seq=  56 OK   status=201 5.3ms 
+17:52:13.227 seq=  57 OK   status=201 5.2ms 
+17:52:13.727 seq=  58 OK   status=201 5.4ms 
+17:52:14.227 seq=  59 OK   status=201 5.4ms 
+17:52:14.727 seq=  60 OK   status=201 5.6ms 
+17:52:15.227 seq=  61 OK   status=201 5.3ms 
+17:52:15.728 seq=  62 OK   status=201 5.3ms 
+17:52:16.228 seq=  63 OK   status=201 5.8ms 
+17:52:16.728 seq=  64 OK   status=201 5.9ms 
+17:52:17.228 seq=  65 OK   status=201 5.4ms 
+17:52:17.728 seq=  66 OK   status=201 5.4ms 
+
+watch 'sdn_vfw_fail_secure' done: 67 requests, outages=['12.0s']  log -> /results/watch_sdn_vfw_fail_secure.csv

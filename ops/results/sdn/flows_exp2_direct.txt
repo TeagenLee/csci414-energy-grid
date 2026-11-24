@@ -1,0 +1,6 @@
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=110,in_port="veth-router",dl_dst=02:00:0a:0a:04:0a actions=output:"veth-meter"
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=110,in_port="veth-router",dl_dst=02:00:0a:0a:04:14 actions=output:"veth-meter2"
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=110,in_port="veth-router",dl_dst=ff:ff:ff:ff:ff:ff actions=output:"veth-meter",output:"veth-meter2"
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=100,in_port="veth-meter" actions=output:"veth-router"
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=100,in_port="veth-meter2" actions=output:"veth-router"
+ cookie=0x6d1d, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=0 actions=CONTROLLER:128

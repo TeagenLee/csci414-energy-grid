@@ -1,0 +1,36 @@
+
+=== A) SDN direct (vFW bypassed) - both devices reach the API   17:48:19
+  "effective_path": "direct",
+  "api_ms": 1.1
+    meter -> API : ALLOWED  (HTTP 200 0.011489s)
+    meter2 -> API : ALLOWED  (HTTP 200 0.010277s)
+
+=== B) SDN chain through vFW - vFW drops the unregistered meter2   17:48:19
+  "effective_path": "chain",
+  "api_ms": 1.07
+    meter -> API : ALLOWED  (HTTP 200 0.009926s)
+    meter2 -> API : BLOCKED  (no response in 3s)
+  vFW counters:
+    ether type arp counter packets 6 bytes 168 accept comment "ARP"
+    ip saddr 10.10.4.10 ip daddr 10.10.2.10 tcp dport { 5201, 8443 } counter packets 1238064 bytes 54340488329 accept comment "registered meter -> API"
+    ip saddr 10.10.4.10 ip daddr 10.10.2.0/24 icmp type echo-request limit rate 20/second burst 5 packets counter packets 65 bytes 5340 accept comment "registered meter ping (rate-limited)"
+    ip saddr 10.10.2.10 ip daddr 10.10.4.0/24 tcp sport { 5201, 8443 } counter packets 1142373 bytes 59707447 accept comment "API replies"
+    ip saddr 10.10.2.0/24 ip daddr 10.10.4.0/24 icmp type echo-reply counter packets 62 bytes 5160 accept comment "ping replies"
+    ip saddr 10.10.4.20 counter packets 3 bytes 180 drop comment "DENY unregistered meter2"
+    counter packets 153 bytes 9396 comment "other dropped traffic"
+
+=== C) SDN quarantine meter2 at the switch (direct mode, no vFW)   17:48:22
+  "effective_path": "direct",
+  "quarantined": [
+    "meter2"
+    meter -> API : ALLOWED  (HTTP 200 0.009758s)
+    meter2 -> API : BLOCKED  (no response in 3s)
+  quarantine flow on the switch:
+ cookie=0x6d1d, duration=3.315s, table=0, n_packets=5, n_bytes=306, priority=300,in_port="veth-meter2" actions=drop
+
+=== D) release quarantine, back to chain (normal operating policy)   17:48:26
+  "effective_path": "chain",
+    meter -> API : ALLOWED  (HTTP 200 0.024572s)
+    meter2 -> API : BLOCKED  (no response in 3s)
+
+saved: ops/results/sdn/exp3a_policy.txt

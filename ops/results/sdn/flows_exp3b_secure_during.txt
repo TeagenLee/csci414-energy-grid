@@ -1,0 +1,3 @@
+ cookie=0x6d1d, duration=4.155s, table=0, n_packets=8, n_bytes=3576, priority=200,in_port="veth-meter" actions=drop
+ cookie=0x6d1d, duration=4.155s, table=0, n_packets=2, n_bytes=148, priority=200,in_port="veth-meter2" actions=drop
+ cookie=0x6d1d, duration=4.155s, table=0, n_packets=0, n_bytes=0, priority=0 actions=CONTROLLER:128

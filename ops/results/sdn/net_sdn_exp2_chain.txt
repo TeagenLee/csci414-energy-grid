@@ -1,0 +1,24 @@
+### sdn_exp2_chain run 1  2026-11-24 17:46:12
+10.10.2.10 via 10.10.4.254 dev sdn0 src 10.10.4.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3951ms
+rtt min/avg/max/mdev = 0.098/0.131/0.537/0.093 ms
+[  5]   0.00-10.00  sec  17.0 GBytes  14.6 Gbits/sec  704            sender
+[  5]   0.00-10.00  sec  17.0 GBytes  14.6 Gbits/sec                  receiver
+
+iperf Done.
+### sdn_exp2_chain run 2  2026-11-24 17:46:31
+10.10.2.10 via 10.10.4.254 dev sdn0 src 10.10.4.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3945ms
+rtt min/avg/max/mdev = 0.100/0.119/0.169/0.021 ms
+[  5]   0.00-10.00  sec  16.7 GBytes  14.3 Gbits/sec  2573            sender
+[  5]   0.00-10.00  sec  16.7 GBytes  14.3 Gbits/sec                  receiver
+
+iperf Done.
+### sdn_exp2_chain run 3  2026-11-24 17:46:50
+10.10.2.10 via 10.10.4.254 dev sdn0 src 10.10.4.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3946ms
+rtt min/avg/max/mdev = 0.097/0.115/0.180/0.022 ms
+[  5]   0.00-10.00  sec  16.9 GBytes  14.5 Gbits/sec  364            sender
+[  5]   0.00-10.00  sec  16.9 GBytes  14.5 Gbits/sec                  receiver
+
+iperf Done.

@@ -1,0 +1,12 @@
+table bridge vfw {
+	chain forward {
+		type filter hook forward priority 0; policy drop;
+		ether type arp counter packets 6 bytes 168 accept comment "ARP"
+		ip saddr 10.10.4.10 ip daddr 10.10.2.10 tcp dport { 5201, 8443 } counter packets 1238054 bytes 54340486051 accept comment "registered meter -> API"
+		ip saddr 10.10.4.10 ip daddr 10.10.2.0/24 icmp type echo-request limit rate 20/second burst 5 packets counter packets 65 bytes 5340 accept comment "registered meter ping (rate-limited)"
+		ip saddr 10.10.2.10 ip daddr 10.10.4.0/24 tcp sport { 5201, 8443 } counter packets 1142366 bytes 59703860 accept comment "API replies"
+		ip saddr 10.10.2.0/24 ip daddr 10.10.4.0/24 icmp type echo-reply counter packets 62 bytes 5160 accept comment "ping replies"
+		ip saddr 10.10.4.20 counter packets 0 bytes 0 drop comment "DENY unregistered meter2"
+		counter packets 153 bytes 9396 comment "other dropped traffic"
+	}
+}

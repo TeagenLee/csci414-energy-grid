@@ -1,0 +1,25 @@
+#!/usr/sbin/nft -f
+# Virtual firewall (VNF) - transparent L2 "bump in the wire" between vin and vout.
+# Only REGISTERED meters may reach the API. Everything else is dropped and counted.
+flush ruleset
+
+table bridge vfw {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    ether type arp counter accept comment "ARP"
+
+    # registered meter (10.10.4.10) -> API: TLS, iperf3, rate-limited ping
+    ip saddr 10.10.4.10 ip daddr 10.10.2.10 tcp dport { 8443, 5201 } counter accept comment "registered meter -> API"
+    ip saddr 10.10.4.10 ip daddr 10.10.2.0/24 icmp type echo-request limit rate 20/second counter accept comment "registered meter ping (rate-limited)"
+
+    # replies from the API back to the meter segment
+    ip saddr 10.10.2.10 ip daddr 10.10.4.0/24 tcp sport { 8443, 5201 } counter accept comment "API replies"
+    ip saddr 10.10.2.0/24 ip daddr 10.10.4.0/24 icmp type echo-reply counter accept comment "ping replies"
+
+    # unregistered devices on the meter segment
+    ip saddr 10.10.4.20 counter drop comment "DENY unregistered meter2"
+
+    counter comment "other dropped traffic"
+  }
+}

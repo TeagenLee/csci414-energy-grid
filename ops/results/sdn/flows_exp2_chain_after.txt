@@ -1,0 +1,8 @@
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=1142426, n_bytes=75702864, priority=110,in_port="vfw-in",dl_dst=02:00:0a:0a:04:0a actions=output:"veth-meter"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=0, n_bytes=0, priority=110,in_port="vfw-in",dl_dst=02:00:0a:0a:04:14 actions=output:"veth-meter2"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=0, n_bytes=0, priority=110,in_port="vfw-in",dl_dst=ff:ff:ff:ff:ff:ff actions=output:"veth-meter",output:"veth-meter2"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=1238114, n_bytes=54357824687, priority=100,in_port="veth-meter" actions=output:"vfw-in"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=0, n_bytes=0, priority=100,in_port="veth-meter2" actions=output:"vfw-in"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=1238114, n_bytes=54357824687, priority=100,in_port="vfw-out" actions=output:"veth-router"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=1142426, n_bytes=75702864, priority=100,in_port="veth-router" actions=output:"vfw-out"
+ cookie=0x6d1d, duration=57.768s, table=0, n_packets=0, n_bytes=0, priority=0 actions=CONTROLLER:128

@@ -40,6 +40,7 @@ services:
     command: >
       sh -c "ip route replace 10.10.1.0/24 via 10.10.3.254 &&
              ip route replace 10.10.2.0/24 via 10.10.3.254 &&
+             ip route replace 10.10.4.0/24 via 10.10.3.254 &&
              exec docker-entrypoint.sh mongod --bind_ip_all"
 
   api:
@@ -59,6 +60,7 @@ services:
     command: >
       sh -c "ip route replace 10.10.1.0/24 via 10.10.2.254 &&
              ip route replace 10.10.3.0/24 via 10.10.2.254 &&
+             ip route replace 10.10.4.0/24 via 10.10.2.254 &&
              (iperf3 -s -D) &&
              exec uvicorn app:app --host 0.0.0.0 --port 8443 --ssl-keyfile /certs/api.key --ssl-certfile /certs/api.crt"
 
@@ -81,6 +83,38 @@ services:
       sh -c "ip route replace 10.10.2.0/24 via 10.10.1.254 &&
              ip route replace 10.10.3.0/24 via 10.10.1.254 &&
              sleep infinity"
+
+  # ---------------------------------------------------------------- LAST TASK: SDN + NFV
+  # SEGMENT 4 (10.10.4.0/24) is NOT a docker network: it is the Open vSwitch bridge
+  # br-sdn on the VM host, built by ops/sdn_up.sh and programmed by sdn-controller.
+
+  sdn-controller:            # SDN control plane (os-ken/Ryu app, OpenFlow 1.3 + REST API)
+    build: ./sdn/controller
+    container_name: sdn-controller
+    hostname: sdn-controller
+    network_mode: host       # OVS on the host connects to 127.0.0.1:6653, REST on :8080
+
+  vfw:                       # NFV: virtual firewall (nftables L2 bridge) in a container
+    build: ./nfv/vfw
+    container_name: vfw
+    hostname: vfw
+    network_mode: none       # its only NICs are vin/vout, plugged into br-sdn
+    cap_add: [NET_ADMIN, NET_RAW]
+
+  meter2:                    # second device on the SDN segment (unregistered)
+    build: ./meter
+    container_name: meter2
+    hostname: meter2
+    network_mode: none       # its only NIC is sdn0 on br-sdn
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      API_URL: https://10.10.2.10:8443
+      CA_CERT: /certs/api.crt
+    volumes:
+      - ./certs:/certs:ro
+      - ./data:/data:ro
+      - ./ops/results:/results
+    command: ["sleep", "infinity"]
 
 volumes:
   mongo_data:

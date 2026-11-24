@@ -1,0 +1,8 @@
+17:52:55.341 >>> FAILURE: docker kill sdn-controller (controller crash)
+17:53:01.485 switch -> controller: false (false = disconnected)
+17:53:01.495 flows still on the switch: 8
+17:53:01.509 REST call while controller is down: FAILED - no new policy possible
+17:53:09.515 >>> RECOVERY: docker start sdn-controller
+17:53:14.331 switch -> controller: false
+17:53:27.700 client view:
+watch 'sdn_controller_fail' done: 80 requests, outages=[]  log -> /results/watch_sdn_controller_fail.csv

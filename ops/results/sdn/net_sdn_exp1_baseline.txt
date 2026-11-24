@@ -1,0 +1,24 @@
+### sdn_exp1_baseline run 1  2026-11-24 17:44:22
+10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3947ms
+rtt min/avg/max/mdev = 0.077/0.087/0.135/0.012 ms
+[  5]   0.00-10.00  sec  19.3 GBytes  16.6 Gbits/sec    0            sender
+[  5]   0.00-10.00  sec  19.3 GBytes  16.6 Gbits/sec                  receiver
+
+iperf Done.
+### sdn_exp1_baseline run 2  2026-11-24 17:44:40
+10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3946ms
+rtt min/avg/max/mdev = 0.071/0.103/0.188/0.036 ms
+[  5]   0.00-10.00  sec  19.5 GBytes  16.8 Gbits/sec  313            sender
+[  5]   0.00-10.00  sec  19.5 GBytes  16.8 Gbits/sec                  receiver
+
+iperf Done.
+### sdn_exp1_baseline run 3  2026-11-24 17:44:57
+10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0 
+20 packets transmitted, 20 received, 0% packet loss, time 3949ms
+rtt min/avg/max/mdev = 0.074/0.096/0.164/0.024 ms
+[  5]   0.00-10.00  sec  19.3 GBytes  16.6 Gbits/sec  2448            sender
+[  5]   0.00-10.00  sec  19.3 GBytes  16.6 Gbits/sec                  receiver
+
+iperf Done.

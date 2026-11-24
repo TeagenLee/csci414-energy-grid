@@ -1,0 +1,23 @@
+17:50:34.977 BEFORE:   "effective_path": "chain",   meter2 test -> HTTP 000
+17:50:34.981 client watch started (meter, 1 request / 0.5 s, 45 s)
+17:50:42.988 >>> FAILURE: docker kill vfw (VNF crash)
+17:50:45.168 controller view:   "effective_path": "bypass (vFW down, fail-open)",
+17:50:45.294 meter2 (unregistered) test while vFW is down -> HTTP 200
+17:50:55.344 >>> RECOVERY: docker start vfw + re-plug into br-sdn
+17:50:58.056 controller view:   "effective_path": "chain",
+17:51:00.180 meter2 test after recovery -> HTTP 000
+17:51:20.351 controller event log:
+    17:50:43.153 port 4 UP
+    17:50:43.155 port 3 UP
+    17:50:43.155 port 3 DOWN
+    17:50:43.155 vFW FAILURE DETECTED -> recomputing path
+    17:50:43.158 POLICY INSTALLED path=bypass (vFW down, fail-open) quarantined=none (vFW state change)
+    17:50:43.167 port 4 DOWN
+    17:50:55.787 port 3 DOWN
+    17:50:55.809 port 3 UP
+    17:50:56.023 port 4 DOWN
+    17:50:56.037 port 4 UP
+    17:50:56.037 vFW RECOVERED -> recomputing path
+    17:50:56.039 POLICY INSTALLED path=chain quarantined=none (vFW state change)
+17:51:20.398 client view:
+watch 'sdn_vfw_fail_open' done: 90 requests, outages=[]  log -> /results/watch_sdn_vfw_fail_open.csv
